@@ -1,0 +1,29 @@
+{
+  "name": "projeto-restaurante",
+  "version": "1.0.0",
+  "description": "'\r # 🍔 Pojos Hermanos",
+  "main": "function.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/samuelksouza/Projeto-Restaurante.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/samuelksouza/Projeto-Restaurante/issues"
+  },
+  "homepage": "https://github.com/samuelksouza/Projeto-Restaurante#readme",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "mysql2": "^3.26.4"
+  }
+}

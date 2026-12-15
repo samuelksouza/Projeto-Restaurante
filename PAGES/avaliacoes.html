@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Avaliações | Pojos Hermanos</title>
+    <title>Avaliações - Pojos Hermanos</title>
     <link rel="stylesheet" href="../CSS/style.css" />
   </head>
 
@@ -24,11 +24,18 @@
           <a href="avaliacoes.html">Avaliações</a>
       </nav>
     </header>
-''
     <main class="avaliacao">
       <section class="titulo-avaliacoes">
         <h2>Avaliações dos Clientes</h2>
         <p>Confira as opiniões de quem já experimentou nossos produtos.</p>
+        <img
+          class="imagem-destaque"
+          src="../IMAGES/restaurante-entrada.webp"
+          alt="Clientes reunidos em um restaurante"
+        />
+        <p style="text-align: center; font-size: 0.9rem; color: var(--color-muted)">
+          Cada avaliação nos ajuda a continuar melhorando.
+        </p>
       </section>
 
       <section class="avaliacoes">
@@ -36,6 +43,31 @@
 
         <div class="lista-avaliacoes">
           <!-- As avaliações dos clientes serão exibidas aqui -->
+        </div>
+      </section>
+
+      <section class="secao-extra">
+        <h2>Por que deixar sua avaliação?</h2>
+        <div class="cards-grid">
+          <article>
+            <h3>💬 Ajude outros clientes</h3>
+            <p>
+              Sua experiência orienta quem está escolhendo o próximo pedido.
+            </p>
+          </article>
+          <article>
+            <h3>🌱 Nos ajude a crescer</h3>
+            <p>
+              Elogios e sugestões mostram o que estamos fazendo bem e o que
+              melhorar.
+            </p>
+          </article>
+          <article>
+            <h3>⭐ Compartilhe o que gostou</h3>
+            <p>
+              Conte qual prato venceu seu coração e inspire outras pessoas.
+            </p>
+          </article>
         </div>
       </section>
 
@@ -91,5 +123,8 @@
 
       <p>&copy; 2026 Pojos Hermanos. Todos os direitos reservados.</p>
     </footer>
+    <script src="../JS/api.js" defer></script>
+    <script src="../JS/avaliacoes.js" defer></script>
+    <script src="../JS/animacoes.js" defer></script>
   </body>
 </html>

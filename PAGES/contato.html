@@ -84,6 +84,79 @@
           <br />
           <button type="submit">Enviar mensagem!</button>
         </form>
+        <!-- Missão 10B: a resposta do servidor aparece aqui -->
+        <p id="retornoContato" role="status"></p>
+      </section>
+
+      <section class="secao-extra">
+        <h2>Veja onde estamos</h2>
+        <p style="text-align: center">
+          Ficamos na Rua das Flores, 123 — Planaltina/DF. Estamos de portas
+          abertas para receber você!
+        </p>
+        <div class="galeria">
+          <figure>
+            <img
+              src="../IMAGES/restaurante.webp"
+              alt="Salão do restaurante com mesas prontas para receber clientes"
+            />
+            <figcaption>Um espaço confortável para sua refeição.</figcaption>
+          </figure>
+          <figure>
+            <img
+              src="../IMAGES/tacos.webp"
+              alt="Prato de tacos servido na Pojos Hermanos"
+            />
+            <figcaption>O sabor que você encontra aqui todos os dias.</figcaption>
+          </figure>
+        </div>
+        <div class="mapa-container">
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Rua%20das%20Flores%2C%20123%2C%20Planaltina%20-%20DF"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img
+              src="../IMAGES/mapa.svg"
+              alt="Mapa ilustrativo mostrando a Pojos Hermanos na Rua das Flores, 123"
+            />
+          </a>
+        </div>
+        <p class="mapa-legenda">
+          Clique no mapa para abrir o endereço no Google Maps.
+        </p>
+      </section>
+
+      <section class="secao-extra faq">
+        <h2>Perguntas frequentes</h2>
+        <details>
+          <summary>Como faço para pedir pelo WhatsApp?</summary>
+          <p>
+            Acesse o link “Fale conosco pelo WhatsApp” no topo desta página,
+            envie os itens desejados e confirmaremos seu pedido.
+          </p>
+        </details>
+        <details>
+          <summary>Vocês fazem entregas?</summary>
+          <p>
+            Sim! Entregamos em Planaltina com taxa de R$ 5,00. Também é possível
+            retirar o pedido diretamente na loja.
+          </p>
+        </details>
+        <details>
+          <summary>Quanto tempo leva a resposta pelo formulário?</summary>
+          <p>
+            Normalmente respondemos em até 1 dia útil. Para assuntos urgentes,
+            prefira o WhatsApp ou o telefone.
+          </p>
+        </details>
+        <details>
+          <summary>Posso adaptar um prato?</summary>
+          <p>
+            Claro! Informe suas restrições ou preferências na mensagem e nossa
+            equipe verificará como pode ajudar.
+          </p>
+        </details>
       </section>
     </main>
 
@@ -108,5 +181,8 @@
 
       <p>&copy; 2026 Pojos Hermanos. Todos os direitos reservados.</p>
     </footer>
+    <script src="../JS/api.js" defer></script>
+    <script src="../JS/contato.js" defer></script>
+    <script src="../JS/animacoes.js" defer></script>
   </body>
 </html>

@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="PT-BR">
   <head>
-    <title>pojos hermanops - Restaurante</title>
+    <title>Pojos Hermanos - Restaurante</title>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width-device-widht, initial-scaled=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="CSS/style.css" />
   </head>
   <body>
@@ -28,52 +28,102 @@
       <section id="inicio">
         <h1>Pojos Hermanos</h1>
         <p>Uma experiência especial em cada prato.</p>
-        <a href="PAGES/cardapio.html">Ver cardápio</a>
+        <a class="btn" href="PAGES/cardapio.html">Ver cardápio</a>
       </section>
 
       <section id="cardapio">
         <h2>Nosso cardápio</h2>
 
         <article>
+          <img src="IMAGES/tacos.webp" alt="Tacos recheados da Pojos Hermanos" />
           <h3>Tacos</h3>
-          <p>Tortilla crocante de milho recheada.</p>
+          <p>Tortilla crocante de milho recheada com carne temperada, alface e queijo.</p>
           <p>R$ 25,90</p>
-          <button>
-            <a href="PAGES/cardapio.html">Ver cardápio</a>
-          </button>
+          <a class="btn" href="PAGES/cardapio.html">Ver cardápio</a>
         </article>
 
         <article>
+          <img src="IMAGES/hambúrguer.webp" alt="Hambúrguer artesanal com queijo" />
           <h3>Hambúrguer Artesanal</h3>
-          <p>Hambúrguer feito com ingredientes frescos.</p>
+          <p>Blend bovino suculento, pão brioche e maionese artesanal da casa.</p>
           <p>R$ 23,90</p>
-          <button>
-            <a href="PAGES/cardapio.html">Ver cardápio</a>
-          </button>
+          <a class="btn" href="PAGES/cardapio.html">Ver cardápio</a>
+        </article>
+
+        <article>
+          <img src="IMAGES/batata.webp" alt="Porção de batatas fritas douradas" />
+          <h3>Batatas Fritas</h3>
+          <p>Batatas sequinhas e douradas, perfeitas para acompanhar seu pedido.</p>
+          <p>R$ 15,90</p>
+          <a class="btn" href="PAGES/cardapio.html">Ver cardápio</a>
         </article>
       </section>
 
       <section id="sobre">
         <h2>Sobre nós</h2>
         <p>Conheça nossa história e nossa paixão pela gastronomia.</p>
-        <button>
-          <a href="PAGES/sobre.html">Descubra</a>
-        </button>
+        <a class="btn" href="PAGES/sobre.html">Descubra</a>
+      </section>
+
+      <section class="secao-extra">
+        <h2>Por que escolher a Pojos Hermanos?</h2>
+        <p style="text-align: center">Sabor, carinho e qualidade em cada experiência.</p>
+        <div class="cards-grid">
+          <article>
+            <h3>Ingredientes frescos</h3>
+            <p>Selecionamos cada ingrediente diariamente para garantir sabor de verdade.</p>
+          </article>
+          <article>
+            <h3>Feito na hora</h3>
+            <p>Cada prato é preparado no momento do pedido, do primeiro ao último cliente.</p>
+          </article>
+          <article>
+            <h3>Atendimento acolhedor</h3>
+            <p>Tratamos você como parte da nossa família. Aqui todo mundo é bem-vindo!</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="secao-extra">
+        <h2>Momentos da Pojos Hermanos</h2>
+        <p style="text-align: center">Um pouco do que acontece por aqui todos os dias.</p>
+        <div class="galeria">
+          <figure>
+            <img
+              src="IMAGES/restaurante.webp"
+              alt="Interior de um restaurante acolhedor"
+            />
+            <figcaption>Nosso espaço feito para reunir pessoas.</figcaption>
+          </figure>
+          <figure>
+            <img
+              src="IMAGES/tacos.webp"
+              alt="Prato de tacos frescos"
+            />
+            <figcaption>Sabores que misturam tradição e criatividade.</figcaption>
+          </figure>
+          <figure>
+            <img
+              src="IMAGES/bebidas.webp"
+              alt="Bebidas preparadas para acompanhar o pedido"
+            />
+            <figcaption>Bebidas geladas para acompanhar seu pedido.</figcaption>
+          </figure>
+        </div>
       </section>
 
       <section id="avaliações">
         <h2>Avaliações</h2>
-        <p>Veja o que nossos clientes dizem.</p>
-        <button>
-          <a href="PAGES/avaliacoes.html">Avaliações</a>
-        </button>
+        <p>Veja o que nossos clientes dizem e compartilhe sua experiência.</p>
+        <a class="btn" href="PAGES/avaliacoes.html">Ver avaliações</a>
       </section>
 
       <section id="reservas">
         <h2>Faça seu pedido</h2>
-        <a href="https://wa.me/5500000000000"> Entre em contato </a>
+        <p>Escolha seus favoritos no cardápio e finalize pelo site ou pelo WhatsApp.</p>
+        <a class="btn" href="PAGES/pedido.html">Montar meu pedido</a>
         <br />
-        <a href="PAGES/pedido.html">Faça o seu pedido</a>
+        <a href="https://wa.me/5500000000000">Falar com o WhatsApp</a>
       </section>
     </main>
 
@@ -98,5 +148,6 @@
 
       <p>&copy; 2026 Pojos Hermanos. Todos os direitos reservados.</p>
     </footer>
+    <script src="JS/animacoes.js" defer></script>
   </body>
 </html>

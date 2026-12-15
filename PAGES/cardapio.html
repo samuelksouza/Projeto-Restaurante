@@ -1,95 +1,165 @@
 <!doctype html>
-<html lang="PT-BR">
+<html lang="pt-BR">
   <head>
-    <title>pojos hermanops - Restaurante</title>
+    <title>Cardápio - Pojos Hermanos</title>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width-device-widht, initial-scaled=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="../CSS/style.css" />
   </head>
 
   <body>
     <header>
-      <header>
-        <div class="logo">
-          <a href="../index.html">
-            <h1>Pojos <span>Hermanos</span></h1>
-          </a>
-        </div>
+      <div class="logo">
+        <a href="../index.html">
+          <h1>Pojos <span>Hermanos</span></h1>
+        </a>
+      </div>
 
-        <nav aria-label="Navegação principal">
-          <a href="../index.html">Início</a>
-          <a href="cardapio.html">Cardápio</a>
-          <a href="sobre.html">Sobre</a>
-          <a href="pedido.html">Pedidos</a>
-          <a href="contato.html">Contato</a>
-          <a href="avaliacoes.html">Avaliações</a>
-        </nav>
-      </header>
+      <nav aria-label="Navegação principal">
+        <a href="../index.html">Início</a>
+        <a href="cardapio.html">Cardápio</a>
+        <a href="sobre.html">Sobre</a>
+        <a href="pedido.html">Pedidos</a>
+        <a href="contato.html">Contato</a>
+        <a href="avaliacoes.html">Avaliações</a>
+      </nav>
     </header>
 
     <main>
-      <br />
+      <h2>Nosso Cardápio</h2>
+      <p style="text-align:center; margin-bottom: 2rem;">Escolha seus favoritos e monte seu pedido.</p>
       <section class="Cardapio">
+        <h3 class="categoria-titulo">Os favoritos da casa</h3>
+
         <article>
-        <img src="../IMAGES/hambúrguer.webp" alt="Hambúrguer" />
-        <h3>Hambúrguer</h3>
-        <p>
-          Pão brioche macio, blend bovino suculento de 160g, queijo cheddar
-          derretido e maionese artesanal da casa. (Contém glúten e lactose).
+          <img src="../IMAGES/hambúrguer.webp" alt="Hambúrguer Clássico" />
+          <h3>Hambúrguer Clássico</h3>
+          <p>
+            Pão brioche macio, blend bovino suculento de 160g, queijo cheddar
+            derretido e maionese artesanal da casa. (Contém glúten e lactose).
+          </p>
+          <p class="preco">R$ 23,90</p>
+          <button class="btn-comprar" data-id="1" data-nome="Hambúrguer Clássico" data-preco="23.90">Comprar</button>
+        </article>
+
+        <article>
+          <img src="../IMAGES/tacos.webp" alt="Tacos" />
+          <h3>Tacos</h3>
+          <p>
+            Tortilla crocante de milho recheada com carne moída bem temperada com
+            cominho e páprica, alface fresca picada, cubos de tomate, queijo
+            cheddar derretido e um toque de sour cream.
+          </p>
+          <p class="preco">R$ 25,90</p>
+          <button class="btn-comprar" data-id="2" data-nome="Tacos" data-preco="25.90">Comprar</button>
+        </article>
+
+        <article>
+          <img src="../IMAGES/batata.webp" alt="Batatas Fritas" />
+          <h3>Batatas Fritas</h3>
+          <p>
+            Batatas cortadas em formato palito, fritas até ficarem douradas,
+            sequinhas e levemente salgadas. Acompanha maionese da casa. (Ideal
+            para porções individuais ou para compartilhar).
+          </p>
+          <p class="preco">R$ 15,90</p>
+          <button class="btn-comprar" data-id="3" data-nome="Batatas Fritas" data-preco="15.90">Comprar</button>
+        </article>
+
+        <h3 class="categoria-titulo">Sabores do México</h3>
+
+        <article>
+          <img src="../IMAGES/burrito.webp" alt="Burrito Especial" />
+          <h3>Burrito Especial</h3>
+          <p>
+            Tortilla de trigo macia recheada com carne desfiada temperada, arroz,
+            feijão, queijo, pico de gallo e molho especial da casa. Acompanha guacamole.
+          </p>
+          <p class="preco">R$ 28,90</p>
+          <button class="btn-comprar" data-id="4" data-nome="Burrito Especial" data-preco="28.90">Comprar</button>
+        </article>
+
+        <article>
+          <img src="../IMAGES/nachos.webp" alt="Nachos Supreme" />
+          <h3>Nachos Supreme</h3>
+          <p>
+            Porção generosa de nachos crocantes cobertos com cheddar derretido,
+            jalapeños, feijão, sour cream, guacamole e pico de gallo. Perfeito para compartilhar.
+          </p>
+          <p class="preco">R$ 32,90</p>
+          <button class="btn-comprar" data-id="5" data-nome="Nachos Supreme" data-preco="32.90">Comprar</button>
+        </article>
+
+        <article>
+          <img src="../IMAGES/quesadilla.webp" alt="Quesadilla de Frango" />
+          <h3>Quesadilla de Frango</h3>
+          <p>
+            Tortilla de trigo grelhada recheada com frango desfiado, queijo mussarela
+            derretido, pimentões e cebola. Servida com molho de sour cream.
+          </p>
+          <p class="preco">R$ 22,90</p>
+          <button class="btn-comprar" data-id="6" data-nome="Quesadilla de Frango" data-preco="22.90">Comprar</button>
+        </article>
+
+        <h3 class="categoria-titulo">Combos e bebidas</h3>
+
+        <article>
+          <img src="../IMAGES/combo.webp" alt="Combo Hermanos" />
+          <h3>Combo Hermanos</h3>
+          <p>
+            Hambúrguer clássico + batata frita média + refrigerante lata. A combinação
+            perfeita para matar a fome com economia.
+          </p>
+          <p class="preco">R$ 39,90</p>
+          <button class="btn-comprar" data-id="7" data-nome="Combo Hermanos" data-preco="39.90">Comprar</button>
+        </article>
+
+        <article>
+          <img src="../IMAGES/milkshake.webp" alt="Milkshake de Chocolate" />
+          <h3>Milkshake de Chocolate</h3>
+          <p>
+            Milkshake cremoso de chocolate belga com chantilly, calda de chocolate
+            e raspas de chocolate. 400ml.
+          </p>
+          <p class="preco">R$ 18,90</p>
+          <button class="btn-comprar" data-id="8" data-nome="Milkshake de Chocolate" data-preco="18.90">Comprar</button>
+        </article>
+      </section>
+
+      <section class="secao-extra">
+        <h2>Informações importantes</h2>
+        <p style="text-align: center">
+          Alguns detalhes para deixar seu pedido ainda melhor.
         </p>
-        <p>R$ 23,90</p>
-        <button
-          class="btn-comprar"
-          data-id="1"
-          data-nome="Hambúrguer Clássico"
-          data-preco="25"
-        >
-          Comprar
-        </button>
-      </article>
-      <br />
-      <article>
-        <img src="../IMAGES/tacos.webp" alt="Tacos" />
-        <h3>Tacos</h3>
-        <p>
-          Tortilla crocante de milho recheada com carne moída bem temperada com
-          cominho e páprica, alface fresca picada, cubos de tomate, queijo
-          cheddar derretido e um toque de sour cream.
-        </p>
-        <p>R$ 25,90</p>
-        <button
-          class="btn-comprar"
-          data-id="1"
-          data-nome="Hambúrguer Clássico"
-          data-preco="25"
-        >
-          Comprar
-        </button>
-      </article>
-      <br />
-      <article>
-        <img
-          src="../IMAGES/batata.webp
-        "
-          alt="Batatas"
-        />
-        <h3>Batatas</h3>
-        <p>
-          Batatas cortadas em formato palito, fritas até ficarem douradas,
-          sequinhas e levemente salgadas. Acompanha maionese da casa. (Ideal
-          para porções individuais ou para compartilhar).
-        </p>
-        <p>R$ 15,90</p>
-        <button
-          class="btn-comprar"
-          data-id="1"
-          data-nome="Hambúrguer Clássico"
-          data-preco="25"
-        >
-          Comprar
-        </button>
-      </article>
-      <br />
+        <div class="cards-grid">
+          <article>
+            <h3>⚠️ Alergias e restrições</h3>
+            <p>
+              Alguns pratos contêm glúten, lactose ou outros alérgenos. Avise-nos
+              ao fazer o pedido para adaptarmos quando possível.
+            </p>
+          </article>
+          <article>
+            <h3>🛵 Entrega e retirada</h3>
+            <p>
+              Entregamos em Planaltina com taxa de R$ 5,00. Você também pode
+              retirar seu pedido diretamente na loja.
+            </p>
+          </article>
+          <article>
+            <h3>✨ Pedidos especiais</h3>
+            <p>
+              Quer trocar um ingrediente ou montar um combo diferente? Fale
+              conosco pelo WhatsApp e vamos ajudar.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="chamada">
+        <h2>Gostou do que viu?</h2>
+        <p>Monte seu pedido agora e deixe o resto com a gente.</p>
+        <a class="btn" href="pedido.html">Ir para meu pedido</a>
       </section>
     </main>
     <footer>
@@ -113,5 +183,7 @@
 
       <p>&copy; 2026 Pojos Hermanos. Todos os direitos reservados.</p>
     </footer>
+    <script src="../JS/cardapio.js" defer></script>
+    <script src="../JS/animacoes.js" defer></script>
   </body>
 </html>

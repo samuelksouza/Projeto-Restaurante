@@ -1,0 +1,42 @@
+[
+  {
+    "id": "1797339949885",
+    "data": "2026-12-15T13:05:49.885Z",
+    "itens": [
+      {
+        "nome": "Hambúrguer Clássico",
+        "id": "1",
+        "preco": 23.9,
+        "quantidade": 2
+      },
+      {
+        "nome": "Batatas Fritas",
+        "id": "3",
+        "preco": 15.9,
+        "quantidade": 1
+      }
+    ],
+    "total": 63.699999999999996,
+    "status": "recebido"
+  },
+  {
+    "id": "1797340161965",
+    "data": "2026-12-15T13:09:21.965Z",
+    "itens": [
+      {
+        "nome": "Hambúrguer Clássico",
+        "id": "1",
+        "preco": 23.9,
+        "quantidade": 2
+      },
+      {
+        "nome": "Batatas Fritas",
+        "id": "3",
+        "preco": 15.9,
+        "quantidade": 1
+      }
+    ],
+    "total": 63.699999999999996,
+    "status": "recebido"
+  }
+]

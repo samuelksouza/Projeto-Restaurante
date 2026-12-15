@@ -1,0 +1,51 @@
+[
+  {
+    "id": "1710000000001",
+    "data": "2026-05-10T14:32:00.000Z",
+    "nome": "Mariana Silva",
+    "nota": 5,
+    "comentario": "Melhor hambúrguer de Planaltina! A carne é suculenta e o pão brioche é perfeito. O atendimento também foi nota 10. Já virei cliente fiel!"
+  },
+  {
+    "id": "1710000000002",
+    "data": "2026-05-18T19:15:00.000Z",
+    "nome": "Carlos Eduardo",
+    "nota": 4,
+    "comentario": "Os tacos são muito saborosos e bem recheados. Só achei que demorou um pouquinho para sair, mas valeu a espera. Voltarei com certeza."
+  },
+  {
+    "id": "1710000000003",
+    "data": "2026-06-02T12:45:00.000Z",
+    "nome": "Ana Beatriz",
+    "nota": 5,
+    "comentario": "Ambiente acolhedor e comida maravilhosa! Pedi o combo Hermanos e estava impecável. As batatas vieram sequinhas e crocantes. Recomendo demais!"
+  },
+  {
+    "id": "1710000000004",
+    "data": "2026-06-15T20:10:00.000Z",
+    "nome": "Rafael Souza",
+    "nota": 5,
+    "comentario": "O burrito especial é simplesmente incrível! Bem temperado e a porção é generosa. O molho da casa faz toda a diferença. Parabéns, Pojos Hermanos!"
+  },
+  {
+    "id": "1710000000005",
+    "data": "2026-07-01T18:05:00.000Z",
+    "nome": "Juliana Mendes",
+    "nota": 4,
+    "comentario": "Gostei muito do milkshake de chocolate, super cremoso! A quesadilla também estava ótima. Só queria que tivesse mais opções vegetarianas no cardápio."
+  },
+  {
+    "id": "1710000000006",
+    "data": "2026-07-20T13:22:00.000Z",
+    "nome": "Pedro Henrique",
+    "nota": 5,
+    "comentario": "Melhor custo-benefício da região. Os nachos supreme são enormes e dão pra dividir tranquilamente. Lugar perfeito para ir com os amigos!"
+  },
+  {
+    "id": "1797343834417",
+    "data": "2026-12-15T14:10:34.417Z",
+    "nome": "SAMEUL KALEBE",
+    "nota": 5,
+    "comentario": "A ADM É TOP"
+  }
+]

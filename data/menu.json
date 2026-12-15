@@ -1,0 +1,58 @@
+[
+  {
+    "id": "1",
+    "nome": "Hambúrguer Clássico",
+    "descricao": "Pão brioche macio, blend bovino suculento de 160g, queijo cheddar derretido e maionese artesanal da casa. (Contém glúten e lactose).",
+    "preco": 23.9,
+    "imagem": "../IMAGES/hambúrguer.webp"
+  },
+  {
+    "id": "2",
+    "nome": "Tacos",
+    "descricao": "Tortilla crocante de milho recheada com carne moída bem temperada com cominho e páprica, alface fresca picada, cubos de tomate, queijo cheddar derretido e um toque de sour cream.",
+    "preco": 25.9,
+    "imagem": "../IMAGES/tacos.webp"
+  },
+  {
+    "id": "3",
+    "nome": "Batatas Fritas",
+    "descricao": "Batatas cortadas em formato palito, fritas até ficarem douradas, sequinhas e levemente salgadas. Acompanha maionese da casa. (Ideal para porções individuais ou para compartilhar).",
+    "preco": 15.9,
+    "imagem": "../IMAGES/batata.webp"
+  },
+  {
+    "id": "4",
+    "nome": "Burrito Especial",
+    "descricao": "Tortilla de trigo macia recheada com carne desfiada temperada, arroz, feijão, queijo, pico de gallo e molho especial da casa. Acompanha guacamole.",
+    "preco": 28.9,
+    "imagem": "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=600&h=400&fit=crop"
+  },
+  {
+    "id": "5",
+    "nome": "Nachos Supreme",
+    "descricao": "Porção generosa de nachos crocantes cobertos com cheddar derretido, jalapeños, feijão, sour cream, guacamole e pico de gallo. Perfeito para compartilhar.",
+    "preco": 32.9,
+    "imagem": "https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?w=600&h=400&fit=crop"
+  },
+  {
+    "id": "6",
+    "nome": "Quesadilla de Frango",
+    "descricao": "Tortilla de trigo grelhada recheada com frango desfiado, queijo mussarela derretido, pimentões e cebola. Servida com molho de sour cream.",
+    "preco": 22.9,
+    "imagem": "https://images.unsplash.com/photo-1618040996337-56904b7850b9?w=600&h=400&fit=crop"
+  },
+  {
+    "id": "7",
+    "nome": "Combo Hermanos",
+    "descricao": "Hambúrguer clássico + batata frita média + refrigerante lata. A combinação perfeita para matar a fome com economia.",
+    "preco": 39.9,
+    "imagem": "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=600&h=400&fit=crop"
+  },
+  {
+    "id": "8",
+    "nome": "Milkshake de Chocolate",
+    "descricao": "Milkshake cremoso de chocolate belga com chantilly, calda de chocolate e raspas de chocolate. 400ml.",
+    "preco": 18.9,
+    "imagem": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=600&h=400&fit=crop"
+  }
+]

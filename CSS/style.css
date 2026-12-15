@@ -203,10 +203,12 @@ footer > p {
 }
 
 /* Ajusta as imagens dos produtos ao cartao sem distorcer; object-fit recorta quando preciso. */
-.Cardapio img {
+.Cardapio img,
+#cardapio article img {
   display: block;
   width: 100%;
   max-height: 240px;
+  margin-bottom: 0.75rem;
   border-radius: 8px;
   object-fit: cover;
 }
@@ -214,6 +216,19 @@ footer > p {
 /* Centraliza o nome dos produtos na pagina de cardapio. */
 .Cardapio article h3 {
   text-align: center;
+}
+
+/* Preço em destaque nos cards do cardápio. */
+.Cardapio .preco {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  text-align: center;
+  margin: 0.5rem 0 1rem;
+}
+
+.Cardapio article .btn-comprar {
+  width: 100%;
 }
 
 /* Limita a largura do conteudo de avaliacoes para facilitar a leitura. */
@@ -260,7 +275,9 @@ textarea {
 }
 
 /* Padroniza botoes principais com cor, espacamento, cantos e cursor de clique. */
-button {
+button,
+.btn {
+  display: inline-block;
   padding: 0.7rem 1.2rem;
   border: 0;
   border-radius: 8px;
@@ -268,19 +285,22 @@ button {
   color: var(--color-surface);
   font: inherit;
   font-weight: 700;
+  text-decoration: none;
   cursor: pointer;
 }
 
 /* Corrige a cor dos links que estao dentro dos botoes, inclusive no hover.
    Assim o texto branco continua legivel sobre o fundo vermelho. */
 button a,
-button a:hover {
+button a:hover,
+.btn:hover {
   color: var(--color-surface);
   text-decoration: none;
 }
 
 /* Escurece o botao ao passar o mouse para indicar interacao. */
-button:hover {
+button:hover,
+.btn:hover {
   background-color: var(--color-primary-dark);
 }
 
@@ -318,6 +338,705 @@ select:focus-visible {
 @media (prefers-reduced-motion: no-preference) {
   a,
   button {
-    transition: color 150ms ease, background-color 150ms ease;
+    transition: color 150ms ease, background-color 150ms ease,
+      transform 150ms ease, box-shadow 150ms ease;
+  }
+}
+
+/* ============================================
+   CARRINHO / PEDIDOS
+   ============================================ */
+
+.lista-produtos {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.item-carrinho {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background-color: var(--color-surface);
+}
+
+.item-info h4 {
+  margin: 0 0 0.25rem;
+  color: var(--color-primary);
+}
+
+.item-info p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.item-controles {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-qtd {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  font-size: 1.2rem;
+  line-height: 1;
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+  border-radius: 6px;
+}
+
+.btn-qtd:hover {
+  background-color: var(--color-primary-dark);
+}
+
+.quantidade {
+  min-width: 2.5rem;
+  text-align: center;
+  font-weight: 700;
+}
+
+.btn-remover {
+  padding: 0.4rem 0.75rem;
+  font-size: 0.85rem;
+  background-color: transparent;
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+}
+
+.btn-remover:hover {
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+}
+
+.item-subtotal {
+  font-weight: 700;
+  color: var(--color-primary);
+  font-size: 1.1rem;
+  text-align: right;
+}
+
+.resumo-pedido {
+  margin-top: 1.5rem;
+}
+
+.resumo-pedido p {
+  margin: 0.5rem 0;
+  display: flex;
+  justify-content: space-between;
+}
+
+.resumo-pedido .total {
+  border-top: 2px solid var(--color-border);
+  padding-top: 1rem;
+  margin-top: 1rem;
+}
+
+.resumo-pedido .total h3 {
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.btn-finalizar {
+  width: 100%;
+  margin-top: 1.5rem;
+  padding: 1rem;
+  font-size: 1.1rem;
+}
+
+/* ============================================
+   AVALIAÇÕES
+   ============================================ */
+
+.lista-avaliacoes {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.card-avaliacao {
+  padding: 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background-color: var(--color-surface);
+}
+
+.avaliacao-cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.5rem;
+}
+
+.avaliacao-data {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+.avaliacao-estrelas {
+  color: var(--color-accent);
+  font-size: 1.2rem;
+  letter-spacing: 2px;
+  margin-bottom: 0.5rem;
+}
+
+.avaliacao-comentario {
+  margin: 0;
+  line-height: 1.7;
+}
+
+.nova-avaliacao {
+  margin-top: 2rem;
+}
+
+.nova-avaliacao form {
+  display: grid;
+  gap: 1rem;
+}
+
+.nova-avaliacao label {
+  font-weight: 700;
+}
+
+.nova-avaliacao select {
+  width: 100%;
+  max-width: 200px;
+}
+
+/* ============================================
+   RESPONSIVO - CARRINHO
+   ============================================ */
+
+@media (max-width: 600px) {
+  .item-carrinho {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .item-controles {
+    justify-content: flex-start;
+  }
+
+  .item-subtotal {
+    text-align: left;
+  }
+}
+
+/* ============================================
+   SEÇÕES ADICIONAIS (fotos, destaques e textos)
+   ============================================ */
+
+/* Foto de destaque usada na abertura das páginas. */
+.imagem-destaque {
+  display: block;
+  width: min(100%, 520px);
+  margin: 1.5rem auto 0;
+  border: 4px solid var(--color-surface);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  object-fit: cover;
+}
+
+/* Grade genérica de cartões de conteúdo (valores, curiosidades, etc.). */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.cards-grid > article,
+.cards-grid > div {
+  padding: 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background-color: var(--color-surface);
+}
+
+.cards-grid h3 {
+  margin-top: 0;
+}
+
+.cards-grid p:last-child {
+  margin-bottom: 0;
+}
+
+/* Galeria de fotos com legenda. */
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.galeria figure {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background-color: var(--color-surface);
+}
+
+.galeria img {
+  display: block;
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+
+.galeria figcaption {
+  padding: 0.75rem 1rem;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+/* Faixa de chamada para ação em destaque. */
+.chamada {
+  margin-top: 2rem;
+  padding: 2rem 1.25rem;
+  border-radius: 12px;
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+  text-align: center;
+}
+
+.chamada h2,
+.chamada p {
+  color: var(--color-surface);
+}
+
+.chamada .btn {
+  margin-top: 0.5rem;
+  background-color: var(--color-accent);
+  color: var(--color-text);
+}
+
+.chamada .btn:hover {
+  background-color: #dab13f;
+  color: var(--color-text);
+}
+
+/* Botão principal da apresentação inicial: dourado para contrastar no vermelho. */
+#inicio .btn {
+  background-color: var(--color-accent);
+  color: var(--color-text);
+}
+
+#inicio .btn:hover {
+  background-color: #dab13f;
+  color: var(--color-text);
+}
+
+/* Títulos de categoria dentro da grade do cardápio. */
+.Cardapio .categoria-titulo {
+  grid-column: 1 / -1;
+  margin: 1.25rem 0 0;
+  padding-bottom: 0.35rem;
+  border-bottom: 2px solid var(--color-border);
+  font-size: 1.35rem;
+  text-align: left;
+}
+
+/* Linha do tempo da história do restaurante. */
+.timeline {
+  margin: 1.5rem 0 0;
+  padding-left: 1.25rem;
+  border-left: 3px solid var(--color-primary);
+}
+
+.timeline li {
+  margin-bottom: 1rem;
+}
+
+.timeline strong {
+  color: var(--color-primary);
+}
+
+/* Cartões da equipe com foto. */
+.equipe {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.equipe figure {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background-color: var(--color-surface);
+  text-align: center;
+}
+
+.equipe img {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.equipe figcaption {
+  padding: 0.85rem;
+}
+
+.equipe figcaption strong {
+  display: block;
+  color: var(--color-primary);
+}
+
+/* Etapas numeradas da página de pedidos. */
+.passos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  counter-reset: passo;
+}
+
+.passos li {
+  list-style: none;
+  padding: 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background-color: var(--color-surface);
+  counter-increment: passo;
+}
+
+.passos li::before {
+  content: counter(passo);
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  margin-bottom: 0.75rem;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+  font-weight: 700;
+}
+
+.passos h3 {
+  margin: 0 0 0.35rem;
+}
+
+.passos p {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+/* Perguntas frequentes usando details/summary (sem JavaScript). */
+.faq details {
+  margin-bottom: 0.75rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background-color: var(--color-surface);
+}
+
+.faq summary {
+  cursor: pointer;
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.faq p {
+  margin: 0.75rem 0 0;
+}
+
+/* Mapa incorporado na página de contato. */
+.mapa-container {
+  margin-top: 1.5rem;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+
+.mapa-container img {
+  display: block;
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+
+.mapa-legenda {
+  margin: 0.75rem 0 0;
+  text-align: center;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+/* Ajustes de espaçamento para as seções novas. */
+.secao-extra {
+  margin-top: 2rem;
+}
+
+.secao-extra > h2 {
+  margin-bottom: 0.5rem;
+}
+
+@media (max-width: 600px) {
+  .imagem-destaque {
+    margin-top: 1rem;
+  }
+
+  .mapa-container img {
+    height: 240px;
+  }
+}
+
+/* ============================================
+   ANIMAÇÕES DINÂMICAS
+   ============================================ */
+
+/* Energia visual para os botões principais: gradiente que "respira". */
+#inicio .btn,
+.chamada .btn {
+  background-image: linear-gradient(90deg, var(--color-accent), #ffe69a, var(--color-accent));
+  background-size: 200% 100%;
+}
+
+/* Barra de progresso de rolagem (criada pelo JS/animacoes.js). */
+.progresso-scroll {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-primary));
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Feedback imediato do formulário de contato. */
+.feedback-pulso {
+  animation: pulsoTexto 600ms ease;
+}
+
+@keyframes pulsoTexto {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Todas as animações abaixo só ocorrem quando o usuário permite movimento. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Entrada inicial do conteúdo do hero. */
+  #inicio h1,
+  #inicio > p,
+  #inicio .btn {
+    animation: entrarTopo 650ms ease both;
+  }
+
+  #inicio > p {
+    animation-delay: 120ms;
+  }
+
+  #inicio .btn {
+    animation-delay: 240ms;
+  }
+
+  #inicio .btn,
+  .chamada .btn {
+    animation: entrarTopo 650ms ease both, brilho 3.5s ease-in-out 900ms infinite;
+  }
+
+  #inicio .btn {
+    animation-delay: 240ms, 900ms;
+  }
+
+  .chamada .btn {
+    animation-delay: 0ms, 600ms;
+  }
+
+  /* Fotos de destaque surgem com um leve zoom. */
+  .imagem-destaque {
+    animation: entrarImagem 750ms ease both;
+    animation-delay: 320ms;
+  }
+
+  .galeria img,
+  .equipe img {
+    transition: transform 350ms ease;
+  }
+
+  .galeria figure:hover img,
+  .equipe figure:hover img,
+  .mapa-container:hover img {
+    transform: scale(1.07);
+  }
+
+  .Cardapio article,
+  #cardapio article {
+    overflow: hidden;
+    transition: transform 220ms ease, box-shadow 220ms ease;
+  }
+
+  .cards-grid > article,
+  .cards-grid > div,
+  .passos li,
+  .faq details,
+  .card-avaliacao,
+  .avaliacao > section,
+  .resumo-pedido,
+  .carrinho {
+    transition: transform 220ms ease, box-shadow 220ms ease;
+  }
+
+  .cards-grid > article:hover,
+  .cards-grid > div:hover,
+  .passos li:hover,
+  .faq details:hover,
+  .card-avaliacao:hover,
+  .galeria figure:hover,
+  .equipe figure:hover,
+  .mapa-container:hover,
+  .Cardapio article:hover,
+  #cardapio article:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.12);
+  }
+
+  /* Nos cards de comida o card inteiro reage: a imagem permanece estável. */
+  .Cardapio article img,
+  #cardapio article img {
+    transition: filter 220ms ease;
+  }
+
+  .Cardapio article:hover img,
+  #cardapio article:hover img {
+    filter: brightness(1.04);
+  }
+
+  button:hover,
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+  }
+
+  button:active,
+  .btn:active {
+    transform: translateY(0) scale(0.98);
+    box-shadow: none;
+  }
+
+  /* Sublinhado animado dos links do menu. */
+  header nav a {
+    position: relative;
+  }
+
+  header nav a::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0.1rem;
+    left: 0;
+    height: 2px;
+    background-color: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 200ms ease;
+  }
+
+  header nav a:hover::after {
+    transform: scaleX(1);
+  }
+
+  /* Avaliações e itens do carrinho entram com animação ao serem criados. */
+  .card-avaliacao,
+  .item-carrinho {
+    animation: subirCartao 420ms ease both;
+  }
+
+  .avaliacao-estrelas {
+    animation: estrelas 700ms ease both;
+  }
+
+  /* Revelação progressiva dos blocos ao rolar a página. */
+  html.animacoes-ativas .revelar:not(.visivel) {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  html.animacoes-ativas .revelar {
+    transition: opacity 520ms ease var(--atraso, 0ms),
+      transform 520ms ease var(--atraso, 0ms);
+  }
+
+  /* Depois de revelado, o hover volta a ser rápido e responsivo. */
+  html.animacoes-ativas .revelar.visivel:hover {
+    transition: transform 220ms ease, box-shadow 220ms ease, filter 220ms ease;
+  }
+}
+
+@keyframes entrarTopo {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes entrarImagem {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes subirCartao {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes brilho {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes estrelas {
+  from {
+    opacity: 0;
+    letter-spacing: 10px;
+  }
+  to {
+    opacity: 1;
+    letter-spacing: 2px;
   }
 }

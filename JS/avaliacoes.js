@@ -9,7 +9,14 @@ async function carregarAvaliacoes() {
     const avaliacoes = await apiFetch("/avaliacoes");
     renderizarAvaliacoes(avaliacoes);
   } catch (erro) {
-    listaAvaliacoes.textContent = `Erro ao carregar avaliações: ${erro.message}`;
+    // GitHub Pages é estático (sem API): lê o JSON do próprio repositório.
+    try {
+      const resposta = await fetch("../data/avaliacoes.json");
+      if (!resposta.ok) throw new Error("JSON indisponível");
+      renderizarAvaliacoes(await resposta.json());
+    } catch {
+      listaAvaliacoes.textContent = `Erro ao carregar avaliações: ${erro.message}`;
+    }
   }
 }
 
@@ -83,7 +90,12 @@ async function enviarAvaliacao(e) {
     formAvaliacao.reset();
     carregarAvaliacoes();
   } catch (erro) {
-    alert("Erro: " + erro.message);
+    const publicado = !["localhost", "127.0.0.1"].includes(location.hostname);
+    alert(
+      publicado
+        ? "O envio de avaliações exige o servidor ativo. No site publicado você pode apenas visualizar as avaliações."
+        : "Erro: " + erro.message
+    );
   } finally {
     btnEnviar.disabled = false;
     btnEnviar.textContent = "Enviar Avaliação";

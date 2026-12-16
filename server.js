@@ -15,6 +15,11 @@ const app = express();
 // Porta dedicada à API (evita conflito com o Live Server do VS Code, que usa 5501).
 const PORT = Number(process.env.PORT) || 3100;
 const HOST = process.env.HOST || "0.0.0.0";
+// Em produção (Render), o front fica em outro domínio — cookies precisam de SameSite=None + Secure.
+const PRODUCAO = process.env.NODE_ENV === "production" || Boolean(process.env.RENDER);
+
+// O Render termina o TLS no proxy; necessário para cookies Secure funcionarem.
+app.set("trust proxy", 1);
 
 // Middleware
 app.use(express.json());
@@ -25,7 +30,12 @@ app.use(
     secret: process.env.SESSION_SECRET || "pojos-hermanos-segredo-dev",
     resave: false,
     saveUninitialized: false,
-    cookie: { httpOnly: true, sameSite: "lax", maxAge: 24 * 60 * 60 * 1000 },
+    cookie: {
+      httpOnly: true,
+      sameSite: PRODUCAO ? "none" : "lax",
+      secure: PRODUCAO,
+      maxAge: 24 * 60 * 60 * 1000,
+    },
   })
 );
 
@@ -111,6 +121,11 @@ app.post("/login", async (req, res) => {
     console.error(erro);
     return res.status(500).json({ erro: "Erro ao fazer login." });
   }
+});
+
+// GET /health - Health check para o Render
+app.get("/health", (req, res) => {
+  res.json({ ok: true });
 });
 
 // GET /session - Retorna o usuário logado (ou null)

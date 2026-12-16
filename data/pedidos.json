@@ -38,5 +38,19 @@
     ],
     "total": 63.699999999999996,
     "status": "recebido"
+  },
+  {
+    "id": "1797421761880",
+    "data": "2026-12-16T11:49:21.880Z",
+    "itens": [
+      {
+        "id": "1",
+        "nome": "Hambúrguer Clássico",
+        "preco": 23.9,
+        "quantidade": 6
+      }
+    ],
+    "total": 143.4,
+    "status": "recebido"
   }
 ]

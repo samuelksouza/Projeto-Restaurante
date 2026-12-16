@@ -2,8 +2,13 @@
 // O orquestrador (services/orchestrator.js) centraliza as regras de negócio.
 // Este arquivo define as rotas HTTP e delega para o orquestrador.
 
+require("dotenv").config();
+
 const express = require("express");
 const path = require("node:path");
+const bcrypt = require("bcryptjs");
+const session = require("express-session");
+const db = require("./db.js");
 const orchestrator = require("./services/orchestrator");
 
 const app = express();
@@ -14,10 +19,25 @@ const HOST = process.env.HOST || "0.0.0.0";
 // Middleware
 app.use(express.json());
 
+// Sessões de usuário (necessárias para o login)
+app.use(
+  session({
+    secret: process.env.SESSION_SECRET || "pojos-hermanos-segredo-dev",
+    resave: false,
+    saveUninitialized: false,
+    cookie: { httpOnly: true, sameSite: "lax", maxAge: 24 * 60 * 60 * 1000 },
+  })
+);
+
 // CORS: permite que as páginas abertas via Live Server (5501) ou Live Preview
-// (3000) consumam a API sem precisar servir o HTML pelo Express.
+// (3000) consumam a API com cookies de sessão.
 app.use((req, res, next) => {
-  res.setHeader("Access-Control-Allow-Origin", "*");
+  const origin = req.headers.origin;
+  if (origin) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+    res.setHeader("Access-Control-Allow-Credentials", "true");
+    res.setHeader("Vary", "Origin");
+  }
   res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
   if (req.method === "OPTIONS") return res.sendStatus(204);
@@ -28,6 +48,80 @@ app.use((req, res, next) => {
 for (const pasta of ["PAGES", "CSS", "JS", "IMAGES"]) {
   app.use("/" + pasta, express.static(path.join(__dirname, pasta)));
 }
+
+// ============================================
+// AUTENTICAÇÃO (MySQL Aiven + bcrypt + sessão)
+// ============================================
+
+// POST /cadastro - Cria novo usuário
+app.post("/cadastro", async (req, res) => {
+  try {
+    const { nome, email, senha } = req.body ?? {};
+    if (!nome || !email || !senha) {
+      return res.status(400).json({ erro: "Preencha todos os campos." });
+    }
+
+    const emailNormalizado = String(email).trim().toLowerCase();
+    const [existentes] = await db.execute("SELECT id FROM tb_usuarios WHERE email = ?", [emailNormalizado]);
+    if (existentes.length > 0) {
+      return res.status(409).json({ erro: "E-mail já cadastrado." });
+    }
+
+    const senhaHash = await bcrypt.hash(String(senha), 10);
+    await db.execute("INSERT INTO tb_usuarios (nome, email, senha) VALUES (?, ?, ?)", [
+      String(nome).trim(),
+      emailNormalizado,
+      senhaHash,
+    ]);
+
+    return res.status(201).json({ mensagem: "Cadastro realizado com sucesso!" });
+  } catch (erro) {
+    console.error(erro);
+    return res.status(500).json({ erro: "Erro ao cadastrar usuário." });
+  }
+});
+
+// POST /login - Autentica usuário e cria sessão
+app.post("/login", async (req, res) => {
+  try {
+    const { email, senha } = req.body ?? {};
+    if (!email || !senha) {
+      return res.status(400).json({ erro: "Preencha e-mail e senha." });
+    }
+
+    const [rows] = await db.execute("SELECT id, nome, email, senha FROM tb_usuarios WHERE email = ?", [
+      String(email).trim().toLowerCase(),
+    ]);
+    if (rows.length === 0) {
+      return res.status(401).json({ erro: "Usuário não encontrado." });
+    }
+
+    const usuario = rows[0];
+    const senhaCorreta = await bcrypt.compare(String(senha), usuario.senha);
+    if (!senhaCorreta) {
+      return res.status(401).json({ erro: "Senha inválida." });
+    }
+
+    req.session.usuario = { id: usuario.id, nome: usuario.nome, email: usuario.email };
+    return res.status(200).json({
+      mensagem: "Login realizado com sucesso!",
+      usuario: req.session.usuario,
+    });
+  } catch (erro) {
+    console.error(erro);
+    return res.status(500).json({ erro: "Erro ao fazer login." });
+  }
+});
+
+// GET /session - Retorna o usuário logado (ou null)
+app.get("/session", (req, res) => {
+  res.json({ usuario: req.session.usuario ?? null });
+});
+
+// POST /logout - Encerra a sessão
+app.post("/logout", (req, res) => {
+  req.session.destroy(() => res.json({ mensagem: "Logout realizado." }));
+});
 
 // ============================================
 // ROTAS DA API (delegadas ao orquestrador)
@@ -94,6 +188,10 @@ app.use((err, req, res, next) => {
 app.listen(PORT, HOST, () => {
   console.log(`API iniciada em http://localhost:${PORT}`);
   console.log("Endpoints disponíveis:");
+  console.log("  POST /cadastro");
+  console.log("  POST /login");
+  console.log("  GET  /session");
+  console.log("  POST /logout");
   console.log("  GET  /menu");
   console.log("  POST /pedidos");
   console.log("  GET  /avaliacoes");

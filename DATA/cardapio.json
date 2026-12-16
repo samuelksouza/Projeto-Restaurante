@@ -1,0 +1,48 @@
+
+[
+    {
+        "id": 1,
+        "titulo": "Hambúrguer Clássico",
+        "descricao": "Pão brioche macio, blend bovino suculento de 160g, queijo cheddar derretido e maionese artesanal da casa.",
+        "Duracão do pedido(em minutos)": 30,
+        "img": "../IMAGES/HambúrguerClássico.jpg"
+    },
+    {
+        "id": 2,
+        "titulo": "Tacos",
+        "descricao": "Tortilla crocante de milho recheada com carne moída bem temperada com cominho e páprica, alface fresca picada, cubos de tomate, queijo cheddar derretido e um toque de sour cream.",
+        "Duracão do pedido(em minutos)": 30,
+        "img": "../IMAGES/Tacos.jpg"
+    },
+    {
+        "id": 3,
+        "titulo": "Batatas",
+        "descricao": "Batatas cortadas em formato palito, fritas até ficarem douradas, sequinhas e levemente salgadas. Acompanha maionese da casa.",
+        "Duracão do pedido(em minutos)": 20,
+        "img": "../IMAGES/Batatas.jpg"
+    },
+    {
+        "id": 4,
+        "titulo": "Esfiha",
+        "descricao": "Deliciosa esfiha de carne preparada com massa macia e levemente dourada, recheada com carne.",
+        "Duracão do pedido(em minutos)": 20,
+        "img": "../IMAGES/Esfiha.jpg"
+    },
+    {
+        "id": 5,
+        "titulo": "Misto-quente",
+        "descricao": " Delicioso sanduíche preparado com pão francês,
+         presunto, queijo derretido, ovo frito, manteiga, 
+         tostado até ficar douradinho e crocante.",
+        "Duracão do pedido(em minutos)": 20,
+        "img": "../IMAGES/MistoQuente  .jpg"
+    },
+    {
+        "id": 6,
+        "titulo": "Suco Natural(Laranja)",
+        "descricao": "Suco de laranja natural, com adição de açúcar, preparado com frutas frescas.",
+        "Duracão do pedido(em minutos)": 10,
+        "img": "../IMAGES/SucoNaturalLaranja.jpg"
+    }
+]
+

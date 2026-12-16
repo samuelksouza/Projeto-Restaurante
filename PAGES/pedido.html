@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-br">
 
@@ -11,20 +10,18 @@
 
 <body>
 
-    <header>
-        <div class="logo">
-            <a href="../index.html">
-                <h1>Pojos <span>Hermanos</span></h1>
-            </a>
-        </div>
-
+    <header class="topo">
+      <div>
+        <a href="../index.html" class="logo" >Pojos<span>Hermanos</span></a>
+      </div>  
       <nav aria-label="Navegação principal">
-          <a href="../index.html">Início</a>
-          <a href="cardapio.html">Cardápio</a>
-          <a href="sobre.html">Sobre</a>
-          <a href="pedido.html">Pedidos</a>
-          <a href="contato.html">Contato</a>
-          <a href="avaliacoes.html">Avaliações</a>
+        <a href="../index.html">Início</a>
+        <a href="cardapio.html">Cardápio</a>
+        <a href="sobre.html">Sobre</a>
+        <a href="pedido.html">Pedidos</a>
+        <a href="contato.html">Contato</a>
+        <a href="avaliacoes.html">Avaliações</a>
+        <a href="login.html">Entrar</a>
       </nav>
     </header>
 
@@ -49,7 +46,7 @@
                 </li>
                 <li>
                     <h3>Finalize o pedido</h3>
-                    <p>Clique em “Finalizar Pedido” e aguarde a confirmação.</p>
+                    <p>Clique em "Finalizar Pedido" e aguarde a confirmação.</p>
                 </li>
             </ol>
         </section>
@@ -81,6 +78,30 @@
                 Finalizar Pedido
             </button>
         </section>
+        <section id="pedidos">
+            <form>
+                <label for="nome" id="lanche">Nome:</label>
+        <input type="text" id="nome" required>
+
+        <label for="lanche">Escolha seu lanche:</label>
+        <select id="lanche">
+            <option>Hambúrguer - R$ 23,90</option>
+            <option>Misto-quente - R$ 8,00</option>
+            <option>Suco-de-laranja - 7,50</option>
+            <option>Tacos - R$ 25,90</option>
+            <option>esfiha-aberta-de-carne - R$ 7,00</option>
+            <option>batatas - R$ 15,90</option>
+            
+        </select>
+
+        <label for="quantidade">Quantidade:</label>
+        <input type="number" id="quantidade" min="1" value="1">
+
+        <button type="submit" class="btn_fazer_pedido">Fazer pedido</button>
+            </form>
+
+
+        </section>
 
         <section class="secao-extra">
             <h2>Precisa de ajuda?</h2>
@@ -104,7 +125,7 @@
                     </p>
                 </div>
                 <div>
-                    <h3>                Telefone</h3>
+                    <h3>Telefone</h3>
                     <p>
                         Ligue para <a href="tel:+556133333333">(61) 3333-3333</a>
                         em caso de dúvida sobre o pedido.
@@ -114,7 +135,7 @@
         </section>
 
     </main>
-
+    
     <footer>
         <section>
         <h3>Onde estamos?</h3>
@@ -136,9 +157,10 @@
 
       <p>&copy; 2026 Pojos Hermanos. Todos os direitos reservados.</p>
     </footer>
+
     <script src="../JS/api.js" defer></script>
     <script src="../JS/pedido.js" defer></script>
-
     <script src="../JS/animacoes.js" defer></script>
+
 </body>
 </html>

@@ -1,188 +1,211 @@
 <!doctype html>
+<!-- Específica o Tipo de Documento - HTML 5 -->
 <html lang="pt-BR">
   <head>
+    <!-- CABEÇA DO SITE - CONFIGURAÇÕES E METADADOS-->
+
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Contato - Pojos Hermanos</title>
-    <link rel="stylesheet" href="../CSS/style.css">
+    <!--Permite acentos, cedilha e caracteres especiais-->
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <!--Adapta o site para o tamanho da tela do dispositivo móvel -->
+    <meta name="description" content="Conheça os cursos da EduTech" />
+    <!--Pequena descrição do site para Navegadores e Compartilhamento-->
+    <link rel="stylesheet" href="../CSS/style.css" />
+    <!--Linka o código HTML com a página do CSS-->
   </head>
 
   <body>
-    <header>
-      <div class="logo">
-        <a href="../index.html">
-          <h1>Pojos <span>Hermanos</span></h1>
-        </a>
-      </div>
+    <!-- CORPO DO SITE - CONTEÚDO VISÍVEL PARA TODOS-->
 
+    <header class="topo">
+      <div>
+        <a href="../index.html" class="logo" >Pojos<span>Hermanos</span></a>
+      </div>  
       <nav aria-label="Navegação principal">
-          <a href="../index.html">Início</a>
-          <a href="cardapio.html">Cardápio</a>
-          <a href="sobre.html">Sobre</a>
-          <a href="pedido.html">Pedidos</a>
-          <a href="contato.html">Contato</a>
-          <a href="avaliacoes.html">Avaliações</a>
+        <a href="../index.html">Início</a>
+        <a href="cardapio.html">Cardápio</a>
+        <a href="sobre.html">Sobre</a>
+        <a href="pedido.html">Pedidos</a>
+        <a href="contato.html">Contato</a>
+        <a href="avaliacoes.html">Avaliações</a>
+        <a href="login.html">Entrar</a>
       </nav>
     </header>
-
-    <main>
-      <section id="contato">
-        <h1>Entre em contato conosco</h1>
-        <p>
-          Tem alguma dúvida ou deseja fazer um pedido? Estamos aqui para ajudar!
-        </p>
-
-        <h2>WhatsApp</h2>
-        <p>Entre em contato para fazer seu pedido.</p>
-        <a href="https://wa.me/5500000000000"> Fale conosco pelo WhatsApp </a>
-
-        <h2>Telefone</h2>
-        <p>
-          <a href="tel:+556133333333"> (61) 3333-3333 </a>
-        </p>
-
-        <h2>E-mail</h2>
-        <p>
-          <a href="mailto:contato@pojoshermanos.com.br">
-            contato@pojoshermanos.com.br
-          </a>
-        </p>
-      </section>
-
-      <section id="localizacao">
-        <h2>Onde estamos?</h2>
-        <address>
-          Rua das Flores, 123<br />
-          Planaltina - DF
-        </address>
-
-        <h2>Horário de funcionamento</h2>
-        <p>Segunda a sexta: 11h às 22h</p>
-        <p>Sábado e domingo: 11h às 23h</p>
-      </section>
-
-      <section id="ConteinerFormContato">
-        <h1>Fale com a Pojos Hermanos</h1>
-        <p>
-          Tem dúvidas sobre nosso restaurante ou algum tipo de sugestão? escreva
-          sua mensagem:
-        </p>
-        <form id="FormContato">
-          <label for="NomeContato">Nome completo:</label>
-          <input id="NomeContato" type="text" required />
-          <br />
-          <label for="EmailContato">Email:</label>
-          <input id="EmailContato" type="email" required />
-          <br />
-          <label for="MensagemContato">Mensagem:</label>
-          <textarea
-            id="MensagemContato"
-            rows="5"
-            required
-            minlength="50"
-          ></textarea>
-          <br />
-          <button type="submit">Enviar mensagem!</button>
-        </form>
-        <!-- Missão 10B: a resposta do servidor aparece aqui -->
-        <p id="retornoContato" role="status"></p>
-      </section>
-
-      <section class="secao-extra">
-        <h2>Veja onde estamos</h2>
-        <p style="text-align: center">
-          Ficamos na Rua das Flores, 123 — Planaltina/DF. Estamos de portas
-          abertas para receber você!
-        </p>
-        <div class="galeria">
-          <figure>
-            <img
-              src="../IMAGES/restaurante.webp"
-              alt="Salão do restaurante com mesas prontas para receber clientes"
-            />
-            <figcaption>Um espaço confortável para sua refeição.</figcaption>
-          </figure>
-          <figure>
-            <img
-              src="../IMAGES/tacos.webp"
-              alt="Prato de tacos servido na Pojos Hermanos"
-            />
-            <figcaption>O sabor que você encontra aqui todos os dias.</figcaption>
-          </figure>
-        </div>
-        <div class="mapa-container">
-          <a
-            href="https://www.google.com/maps/search/?api=1&query=Rua%20das%20Flores%2C%20123%2C%20Planaltina%20-%20DF"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <img
-              src="../IMAGES/mapa.svg"
-              alt="Mapa ilustrativo mostrando a Pojos Hermanos na Rua das Flores, 123"
-            />
-          </a>
-        </div>
-        <p class="mapa-legenda">
-          Clique no mapa para abrir o endereço no Google Maps.
-        </p>
-      </section>
-
-      <section class="secao-extra faq">
-        <h2>Perguntas frequentes</h2>
-        <details>
-          <summary>Como faço para pedir pelo WhatsApp?</summary>
-          <p>
-            Acesse o link “Fale conosco pelo WhatsApp” no topo desta página,
-            envie os itens desejados e confirmaremos seu pedido.
-          </p>
-        </details>
-        <details>
-          <summary>Vocês fazem entregas?</summary>
-          <p>
-            Sim! Entregamos em Planaltina com taxa de R$ 5,00. Também é possível
-            retirar o pedido diretamente na loja.
-          </p>
-        </details>
-        <details>
-          <summary>Quanto tempo leva a resposta pelo formulário?</summary>
-          <p>
-            Normalmente respondemos em até 1 dia útil. Para assuntos urgentes,
-            prefira o WhatsApp ou o telefone.
-          </p>
-        </details>
-        <details>
-          <summary>Posso adaptar um prato?</summary>
-          <p>
-            Claro! Informe suas restrições ou preferências na mensagem e nossa
-            equipe verificará como pode ajudar.
-          </p>
-        </details>
-      </section>
-    </main>
-
-    <footer>
-      <section>
-        <h3>Onde estamos?</h3>
-        <p>Rua das Flores, 123</p>
-        <p>Planaltina - DF</p>
-      </section>
-
-      <section>
-        <h3>Horário de funcionamento</h3>
-        <p>Segunda a sexta: 11h às 22h</p>
-        <p>Sábado e domingo: 11h às 23h</p>
-      </section>
-
-      <section>
-        <h3>Contato</h3>
-        <p>Entre em contato conosco!</p>
-        <a href="https://www.instagram.com/"> Nosso Instagram </a>
-      </section>
-
-      <p>&copy; 2026 Pojos Hermanos. Todos os direitos reservados.</p>
-    </footer>
-    <script src="../JS/api.js" defer></script>
-    <script src="../JS/contato.js" defer></script>
-    <script src="../JS/animacoes.js" defer></script>
+    <!-- CONTEÚDO DA PÁGINA DO SITE -->
   </body>
+
+  <!doctype html>
+  <html lang="pt-BR">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Contato | Pojos Hermanos</title>
+      <link rel="stylesheet" href="../CSS/style.css" />
+    </head>
+
+    <body>
+      <main>
+        <section id="contato">
+          <h1>Entre em contato conosco</h1>
+          <p>
+            Tem alguma dúvida ou deseja fazer um pedido? Estamos aqui para
+            ajudar!
+          </p>
+
+          <h2>WhatsApp</h2>
+          <p>Entre em contato para fazer seu pedido.</p>
+          <a href="https://wa.me/5500000000000"> Fale conosco pelo WhatsApp </a>
+
+          <h2>Telefone</h2>
+          <p>
+            <a href="tel:+556133333333"> (61) 3333-3333 </a>
+          </p>
+
+          <h2>E-mail</h2>
+          <p>
+            <a href="mailto:contato@pojoshermanos.com.br">
+              contato@pojoshermanos.com.br
+            </a>
+          </p>
+        </section>
+
+        <section id="localizacao">
+          <h2>Onde estamos?</h2>
+          <address>
+            Rua das Flores, 123<br />
+            Planaltina - DF
+          </address>
+
+          <h2>Horário de funcionamento</h2>
+          <p>Segunda a sexta: 11h às 22h</p>
+          <p>Sábado e domingo: 11h às 23h</p>
+        </section>
+
+        <section id="ConteinerFormContato">
+          <h1>Fale com a Pojos Hermanos</h1>
+          <p>
+            Tem dúvidas sobre nosso restaurante ou algum tipo de sugestão?
+            escreva sua mensagem:
+          </p>
+          <form id="FormContato">
+            <label for="NomeContato">Nome completo:</label>
+            <input id="NomeContato" type="text" required />
+            <br />
+            <label for="EmailContato">Email:</label>
+            <input id="EmailContato" type="email" required />
+            <br />
+            <label for="MensagemContato">Mensagem:</label>
+            <textarea
+              id="MensagemContato"
+              rows="5"
+              required
+              minlength="50"
+            ></textarea>
+            <br />
+            <button type="submit">Enviar mensagem!</button>
+          </form>
+          <!-- Missão 10B: a resposta do servidor aparece aqui -->
+          <p id="retornoContato" role="status"></p>
+        </section>
+
+        <section class="secao-extra">
+          <h2>Veja onde estamos</h2>
+          <p style="text-align: center">
+            Ficamos na Rua das Flores, 123 — Planaltina/DF. Estamos de portas
+            abertas para receber você!
+          </p>
+          <div class="galeria">
+            <figure>
+              <img
+                src="../IMAGES/restaurante.webp"
+                alt="Salão do restaurante com mesas prontas para receber clientes"
+              />
+              <figcaption>Um espaço confortável para sua refeição.</figcaption>
+            </figure>
+            <figure>
+              <img
+                src="../IMAGES/tacos.webp"
+                alt="Prato de tacos servido na Pojos Hermanos"
+              />
+              <figcaption>
+                O sabor que você encontra aqui todos os dias.
+              </figcaption>
+            </figure>
+          </div>
+          <div class="mapa-container">
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Rua%20das%20Flores%2C%20123%2C%20Planaltina%20-%20DF"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="../IMAGES/mapa.svg"
+                alt="Mapa ilustrativo mostrando a Pojos Hermanos na Rua das Flores, 123"
+              />
+            </a>
+          </div>
+          <p class="mapa-legenda">
+            Clique no mapa para abrir o endereço no Google Maps.
+          </p>
+        </section>
+
+        <section class="secao-extra faq">
+          <h2>Perguntas frequentes</h2>
+          <details>
+            <summary>Como faço para pedir pelo WhatsApp?</summary>
+            <p>
+              Acesse o link “Fale conosco pelo WhatsApp” no topo desta página,
+              envie os itens desejados e confirmaremos seu pedido.
+            </p>
+          </details>
+          <details>
+            <summary>Vocês fazem entregas?</summary>
+            <p>
+              Sim! Entregamos em Planaltina com taxa de R$ 5,00. Também é
+              possível retirar o pedido diretamente na loja.
+            </p>
+          </details>
+          <details>
+            <summary>Quanto tempo leva a resposta pelo formulário?</summary>
+            <p>
+              Normalmente respondemos em até 1 dia útil. Para assuntos urgentes,
+              prefira o WhatsApp ou o telefone.
+            </p>
+          </details>
+          <details>
+            <summary>Posso adaptar um prato?</summary>
+            <p>
+              Claro! Informe suas restrições ou preferências na mensagem e nossa
+              equipe verificará como pode ajudar.
+            </p>
+          </details>
+        </section>
+      </main>
+
+      <footer>
+        <section>
+          <h3>Onde estamos?</h3>
+          <p>Rua das Flores, 123</p>
+          <p>Planaltina - DF</p>
+        </section>
+
+        <section>
+          <h3>Horário de funcionamento</h3>
+          <p>Segunda a sexta: 11h às 22h</p>
+          <p>Sábado e domingo: 11h às 23h</p>
+        </section>
+
+        <section>
+          <h3>Contato</h3>
+          <p>Entre em contato conosco!</p>
+          <a href="https://www.instagram.com/"> Nosso Instagram </a>
+        </section>
+
+        <p>&copy; 2026 Pojos Hermanos. Todos os direitos reservados.</p>
+      </footer>
+      <script src="../JS/api.js" defer></script>
+      <script src="../JS/contato.js" defer></script>
+      <script src="../JS/animacoes.js" defer></script>
+    </body>
+  </html>
 </html>

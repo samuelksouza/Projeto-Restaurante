@@ -1,0 +1,27 @@
+# Blueprint do Render — API do Restaurante Pojos Hermanos
+# https://dashboard.render.com/ -> New -> Blueprint -> apontar para este repo
+services:
+  - type: web
+    name: pojos-hermanos-api
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Preencha no painel do Render com os mesmos valores do .env local
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_NAME
+        sync: false
+      # Gerado automaticamente pelo Render
+      - key: SESSION_SECRET
+        generateValue: true

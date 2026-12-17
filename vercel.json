@@ -4,10 +4,10 @@
       "includeFiles": "{index.html,CSS/**,JS/**,IMAGES/**,PAGES/**}"
     }
   },
-  "rewrites": [
+  "routes": [
     {
-      "source": "/(.*)",
-      "destination": "/server.js"
+      "src": "/(.*)",
+      "dest": "/server.js"
     }
   ]
 }

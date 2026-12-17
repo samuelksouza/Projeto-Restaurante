@@ -200,17 +200,21 @@ app.use((err, req, res, next) => {
 // ============================================
 // INICIA SERVIDOR
 // ============================================
-app.listen(PORT, HOST, () => {
-  console.log(`API iniciada em http://localhost:${PORT}`);
-  console.log("Endpoints disponíveis:");
-  console.log("  POST /cadastro");
-  console.log("  POST /login");
-  console.log("  GET  /session");
-  console.log("  POST /logout");
-  console.log("  GET  /menu");
-  console.log("  POST /pedidos");
-  console.log("  GET  /avaliacoes");
-  console.log("  POST /avaliacoes");
-  console.log("  POST /contato");
-  console.log("Páginas também disponíveis em http://localhost:" + PORT + "/PAGES/");
-});
+if (require.main === module) {
+  app.listen(PORT, HOST, () => {
+    console.log(`API iniciada em http://localhost:${PORT}`);
+    console.log("Endpoints disponíveis:");
+    console.log("  POST /cadastro");
+    console.log("  POST /login");
+    console.log("  GET  /session");
+    console.log("  POST /logout");
+    console.log("  GET  /menu");
+    console.log("  POST /pedidos");
+    console.log("  GET  /avaliacoes");
+    console.log("  POST /avaliacoes");
+    console.log("  POST /contato");
+    console.log("Páginas também disponíveis em http://localhost:" + PORT + "/PAGES/");
+  });
+}
+
+module.exports = app;
